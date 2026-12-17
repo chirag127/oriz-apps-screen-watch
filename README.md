@@ -12,7 +12,7 @@ It ranks a watchlist of Indian value stocks cheapest first, using screener.in ra
 
 ## Commands
 
-Run in `site/` (oriz-kit must sit at `../../../../oriz-kit`).
+Run in `site/` (oriz-kit must sit at `../../../../oriz-misc/subs/oriz-kit`).
 
 - `pnpm install`
 - `pnpm build` writes `dist/`. The oriz-apps hub copies it into `dist-worker/apps/screen-watch/`.
@@ -22,4 +22,4 @@ Run in `site/` (oriz-kit must sit at `../../../../oriz-kit`).
 
 ## License
 
-MIT
+AGPL-3.0-or-later
