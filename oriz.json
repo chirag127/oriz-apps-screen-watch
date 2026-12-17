@@ -1,0 +1,10 @@
+{
+  "$schema": "https://oriz.in/oriz.schema.json",
+  "name": "Screen watch",
+  "path": "/apps/screen-watch/",
+  "category": "apps",
+  "description": "Value-score tracker for Indian stocks, ranked cheapest first from screener.in ratios.",
+  "status": "live",
+  "icon": "chart",
+  "items": []
+}

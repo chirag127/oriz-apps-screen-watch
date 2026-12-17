@@ -1,0 +1,61 @@
+---
+import { Card, CardContent, CardDescription, CardHeader } from '@chirag127/oriz-shell'
+import Ranking from '~/components/Ranking'
+import BaseLayout from '~/layouts/BaseLayout.astro'
+import { type Stock, tileStats } from '~/lib/stocks'
+import data from '../../../data/stocks.json'
+
+const stocks = data.stocks as Stock[]
+const tiles = tileStats(stocks)
+const updated = data.ts
+  ? new Date(data.ts).toLocaleString('en-IN', {
+      day: '2-digit',
+      month: 'short',
+      year: 'numeric',
+      hour: '2-digit',
+      minute: '2-digit',
+      timeZone: 'Asia/Kolkata',
+    })
+  : ''
+const toc = [
+  { id: 'ranking', label: 'Value ranking' },
+  { id: 'method', label: 'How the score works' },
+]
+const kpis = [
+  { id: 'k-count', label: 'Tracked', value: tiles.count, num: true },
+  { id: 'k-cheap', label: 'Cheapest', value: tiles.cheapest, num: false },
+  { id: 'k-pe', label: 'Median P/E', value: tiles.pe, num: true },
+  { id: 'k-dy', label: 'Median dividend yield', value: tiles.dy, num: true },
+]
+---
+<BaseLayout toc={toc}>
+  <div class="space-y-2">
+    <h1 class="text-3xl font-bold tracking-tight sm:text-4xl">Screen Watch: value-score tracker</h1>
+    <p class="text-lg text-muted-foreground">Indian value stocks ranked cheapest first, from screener.in fundamentals. Updated {updated} IST.</p>
+  </div>
+
+  <ul class="mt-6 grid gap-4 [grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr))]">
+    {kpis.map((k) => (
+      <li>
+        <Card size="sm" className="gap-1">
+          <CardHeader>
+            <CardDescription>{k.label}</CardDescription>
+          </CardHeader>
+          <CardContent>
+            <p class:list={['text-2xl font-semibold', k.num && 'num']} id={k.id}>{k.value}</p>
+          </CardContent>
+        </Card>
+      </li>
+    ))}
+  </ul>
+
+  <h2 id="ranking" class="mt-8 scroll-mt-4 text-xl font-semibold">Value ranking</h2>
+  <Ranking client:load stocks={stocks} />
+
+  <section id="method" class="mt-10 scroll-mt-4 space-y-3">
+    <h2 class="text-2xl font-semibold">How the value score works</h2>
+    <p class="oriz-reading max-w-[70ch]">For every tracked stock we take the cheapness factors it shows on screener.in: <strong>E/P</strong> (1/PE), <strong>B/P</strong> (1/PB), <strong>S/P</strong> (sales to price) and <strong>dividend yield</strong>. Each factor becomes a cross-sectional z-score across the universe. We average them, and a stock that lacks a factor is averaged over the rest.</p>
+    <p class="oriz-reading max-w-[70ch]">The average z maps to <code>1+z</code> when positive, else <code>1/(1−z)</code>, following the NSE Nifty500 Value 50 construction. Higher means cheaper. The Enhanced ranking drops dividend yield, in the style of BSE Enhanced Value. A ratio absent from the page shows as <code>—</code> and is never made up.</p>
+    <p class="text-sm text-muted-foreground">General information, not investment advice. Data from screener.in; verify before acting.</p>
+  </section>
+</BaseLayout>
